@@ -1,6 +1,5 @@
 import { ArrowRight, CalendarDays, Clock3, MapPin, Phone, Settings2, Sparkles, Star } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { SERVICES } from '../data/services';
 import { MASTERS } from '../data/masters';
 import { useBooklyStore } from '../hooks/useBooklyStore';
@@ -43,11 +42,11 @@ export function HomeScreen() {
       <div className="hero-art"><div className="hero-slats" /><div className="hero-lamp"><span /></div><BarberChair /><span className="hero-stamp">EST.<br />2016</span></div>
     </section>
     {nextBooking && nextService && nextMaster ? (
-      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="next-booking-card">
+      <section className="next-booking-card">
         <div className="booking-badge"><CalendarDays size={21} /><span>ВАША ЗАПИСЬ</span></div>
         <div className="booking-main"><span>{dayLabel(nextBooking.date, { day: 'numeric', month: 'long' })} · {nextBooking.time}</span><strong>{nextMaster.name} <i>·</i> {nextService.name}</strong></div>
         <Link to="/bookings" className="circle-arrow" aria-label="Подробнее о записи"><ArrowRight size={18} /></Link>
-      </motion.section>
+      </section>
     ) : (
       <section className="next-booking-card empty-next">
         <div className="booking-badge"><Sparkles size={20} /><span>ВАШЕ СЛЕДУЮЩЕЕ ПОСЕЩЕНИЕ</span></div>
