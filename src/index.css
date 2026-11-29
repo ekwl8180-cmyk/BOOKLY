@@ -120,6 +120,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .portrait-olive { background: linear-gradient(155deg, #56533b, #28251f 63%, #11100f); }
 .portrait-blue { background: linear-gradient(155deg, #42505a, #23252a 63%, #11100f); }
 .portrait-wine { background: linear-gradient(155deg, #654142, #2c1e20 63%, #11100f); }
+.portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.portrait-initial[hidden] { display: none; }
 .portrait-halo { position: absolute; width: 100px; height: 100px; left: -8px; top: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(224,177,119,.32), transparent 68%); }
 .portrait-face { position: absolute; bottom: -15px; left: 24px; width: 44px; height: 66px; border-radius: 44% 47% 42% 42%; background: linear-gradient(100deg, #6b4835, #c18a62 44%, #704b39); transform: rotate(-4deg); }
 .portrait-hair { position: absolute; width: 47px; height: 24px; top: -7px; left: -3px; border-radius: 75% 30% 20% 12%; background: linear-gradient(145deg,#151311,#403025 45%,#111); transform: rotate(-8deg); }

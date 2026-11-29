@@ -4,8 +4,19 @@ import { Button } from './Button';
 
 export function MasterPortrait({ master, large = false }: { master: Master; large?: boolean }) {
   return <div className={`master-portrait portrait-${master.color}${large ? ' portrait-large' : ''}`} aria-label={`Иллюстрация мастера ${master.name}`}>
-    <div className="portrait-halo" /><div className="portrait-face"><div className="portrait-hair" /><div className="portrait-eyes" /><div className="portrait-beard" /></div>
-    <span className="portrait-initial">{master.initials}</span>
+    <img
+      className="portrait-photo"
+      src={master.avatar}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={(event) => {
+        event.currentTarget.hidden = true;
+        const fallback = event.currentTarget.nextElementSibling;
+        if (fallback instanceof HTMLElement) fallback.hidden = false;
+      }}
+    />
+    <span className="portrait-initial" hidden>{master.initials}</span>
   </div>;
 }
 
